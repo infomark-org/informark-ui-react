@@ -9,6 +9,7 @@ import {
   DownOutlined,
 } from '@ant-design/icons';
 import { useAuth } from '@/contexts/AuthContext';
+import { useTranslation } from 'react-i18next';
 
 const { Header, Content, Footer } = AntLayout;
 
@@ -20,10 +21,16 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   const { user, isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const { t, i18n } = useTranslation();
 
   const handleLogout = () => {
     logout();
     navigate('/login');
+  };
+
+  const changeLanguage = (lng: string) => {
+    i18n.changeLanguage(lng);
+    localStorage.setItem('language', lng);
   };
 
   return (
@@ -39,7 +46,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                 <DashboardOutlined /> Dashboard
               </Link>
               <Link to="/courses" style={{ color: location.pathname === '/courses' ? '#c0b3ff' : 'white', fontSize: '16px' }}>
-                <BookOutlined /> Courses
+                <BookOutlined /> {t('nav.courses')}
               </Link>
             </Space>
           )}
@@ -53,7 +60,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                   {
                     key: 'profile',
                     icon: <UserOutlined />,
-                    label: 'Profile',
+                    label: t('nav.profile'),
                     onClick: () => navigate('/profile'),
                   },
                   {
@@ -62,7 +69,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                   {
                     key: 'logout',
                     icon: <LogoutOutlined />,
-                    label: 'Logout',
+                    label: t('nav.logout'),
                     onClick: handleLogout,
                   },
                 ],
@@ -92,7 +99,13 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       </Content>
       
       <Footer style={{ textAlign: 'center' }}>
-        InfoMark ©{new Date().getFullYear()} | <Link to="/terms">Terms & Privacy</Link>
+        <div>{t('footer.copyright')}</div>
+        <Space style={{ marginTop: 8 }}>
+          <Button type="link" onClick={() => changeLanguage('de')}>Deutsch</Button>
+          <Button type="link" onClick={() => changeLanguage('en')}>English</Button>
+          <Link to="/terms">{t('footer.terms')}</Link>
+          <a href="https://github.com/infomark-org" target="_blank" rel="noopener noreferrer">{t('footer.github')}</a>
+        </Space>
       </Footer>
     </AntLayout>
   );

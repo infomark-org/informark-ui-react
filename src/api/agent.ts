@@ -50,13 +50,28 @@ const Auth = {
 const Account = {
   me: () => apiClient.get<User>('/me'),
   
+  updateMe: (data: Partial<User>) => apiClient.put<User>('/me', data),
+  
   get: () => apiClient.get<User>('/account'),
   
-  update: (data: AccountUpdate) =>
-    apiClient.put<User>('/account', data),
+  update: (data: AccountUpdate) => {
+    const { old_plain_password, new_plain_password, ...accountFields } = data;
+    const payload: any = { account: accountFields };
+    
+    if (new_plain_password) {
+      payload.account.plain_password = new_plain_password;
+    }
+    
+    // Only include old_plain_password if we're changing email or password
+    if (accountFields.email !== undefined || new_plain_password) {
+      payload.old_plain_password = old_plain_password || '';
+    }
+    
+    return apiClient.patch<User>('/account', payload);
+  },
   
   uploadAvatar: (file: File) =>
-    apiClient.upload<void>('/account/avatar', file),
+    apiClient.upload<any>('/account/avatar', file),
   
   getEnrollments: () =>
     apiClient.get<AccountEnrollment[]>('/account/enrollments'),

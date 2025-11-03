@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { Card, Row, Col, Typography, Spin, Empty, Statistic } from 'antd';
+import { Card, Row, Col, Typography, Spin, Empty, Statistic, FloatButton } from 'antd';
 import { BookOutlined, TrophyOutlined, TeamOutlined } from '@ant-design/icons';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import agent from '@/api/agent';
 import { CourseCard } from '@/components/CourseCard';
 import type { Course } from '@/types';
+import { useTranslation } from 'react-i18next';
 
 const { Title } = Typography;
 
@@ -18,6 +19,8 @@ interface EnrollmentWithCourse {
 
 const Dashboard: React.FC = () => {
   const { user } = useAuth();
+  const { t } = useTranslation();
+  const navigate = useNavigate();
   const [enrollments, setEnrollments] = useState<EnrollmentWithCourse[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -47,13 +50,13 @@ const Dashboard: React.FC = () => {
 
   return (
     <div>
-      <Title level={2}>Welcome, {user?.first_name}!</Title>
+      <Title level={2}>{t('dashboard.welcome')}, {user?.first_name}!</Title>
       
       <Row gutter={[16, 16]} style={{ marginTop: 24 }}>
         <Col xs={24} sm={8}>
           <Card>
             <Statistic 
-              title="Total Courses" 
+              title={t('course.courses')} 
               value={enrollments.length} 
               prefix={<BookOutlined />}
               valueStyle={{ color: '#A51E37' }}
@@ -63,7 +66,7 @@ const Dashboard: React.FC = () => {
         <Col xs={24} sm={8}>
           <Card>
             <Statistic 
-              title="As Student" 
+              title={t('admin.student')} 
               value={enrollments.filter(e => e.role === 0).length}
               prefix={<TeamOutlined />}
               valueStyle={{ color: '#1890ff' }}
@@ -73,7 +76,7 @@ const Dashboard: React.FC = () => {
         <Col xs={24} sm={8}>
           <Card>
             <Statistic 
-              title="As Tutor/Admin" 
+              title={t('group.tutor') + '/Admin'} 
               value={enrollments.filter(e => e.role > 0).length}
               prefix={<TrophyOutlined />}
               valueStyle={{ color: '#B4A069' }}
@@ -83,8 +86,8 @@ const Dashboard: React.FC = () => {
       </Row>
 
       <Card 
-        title="My Courses" 
-        extra={<Link to="/courses">View All Courses</Link>}
+        title={t('dashboard.myCourses')} 
+        extra={<Link to="/courses">{t('course.courses')}</Link>}
         style={{ marginTop: 24 }}
       >
         {loading ? (
@@ -92,7 +95,7 @@ const Dashboard: React.FC = () => {
             <Spin size="large" />
           </div>
         ) : enrollments.length === 0 ? (
-          <Empty description="No courses enrolled" />
+          <Empty description={t('dashboard.noCourses')} />
         ) : (
           <Row gutter={[16, 16]}>
             {enrollments.map((enrollment) => (
@@ -106,6 +109,13 @@ const Dashboard: React.FC = () => {
           </Row>
         )}
       </Card>
+
+      <FloatButton
+        icon={<BookOutlined />}
+        type="primary"
+        tooltip={t('course.courses')}
+        onClick={() => navigate('/courses')}
+      />
     </div>
   );
 };

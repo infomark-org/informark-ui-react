@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Card, Tabs, Descriptions, Button, Space, Tag, Spin, message, Table, Row, Col, Statistic, Dropdown, Breadcrumb, List, Progress, Tooltip, Flex } from 'antd';
-import { PlusOutlined, DownloadOutlined, EditOutlined, DeleteOutlined, MailOutlined, FileTextOutlined, FolderOutlined, TeamOutlined, TrophyOutlined, EyeOutlined, MoreOutlined, HomeOutlined } from '@ant-design/icons';
+import { Card, Tabs, Descriptions, Button, Space, Tag, Spin, message, Table, Row, Col, Statistic, Dropdown, Breadcrumb, List, Progress, Tooltip, Flex, FloatButton } from 'antd';
+import { PlusOutlined, DownloadOutlined, EditOutlined, DeleteOutlined, MailOutlined, FileTextOutlined, FolderOutlined, TeamOutlined, TrophyOutlined, EyeOutlined, MoreOutlined, HomeOutlined, FileAddOutlined, FolderAddOutlined, UsergroupAddOutlined } from '@ant-design/icons';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import agent from '@/api/agent';
 import { useAuth } from '@/contexts/AuthContext';
@@ -115,7 +115,7 @@ const CourseDetail: React.FC = () => {
   const requiredPercent = achievablePoints > 0 ? Math.round((requiredPoints / achievablePoints) * 100) : 0;
 
   return (
-    <div>
+    <div style={{ overflowX: 'hidden' }}>
       <Breadcrumb
         items={[
           { title: <Link to="/"><HomeOutlined /></Link> },
@@ -158,26 +158,28 @@ const CourseDetail: React.FC = () => {
         </Flex>
 
         <Row gutter={16} style={{ marginTop: 24 }}>
-          <Col span={6}>
+          <Col span={isTutor ? 6 : 8}>
             <Card>
               <Statistic title="Sheets" value={sheets.length} prefix={<FileTextOutlined />} />
             </Card>
           </Col>
-          <Col span={6}>
+          <Col span={isTutor ? 6 : 8}>
             <Card>
               <Statistic title="Materials" value={materials.length} prefix={<FolderOutlined />} />
             </Card>
           </Col>
-          <Col span={6}>
+          <Col span={isTutor ? 6 : 8}>
             <Card>
               <Statistic title="Groups" value={groups.length} prefix={<TeamOutlined />} />
             </Card>
           </Col>
-          <Col span={6}>
-            <Card>
-              <Statistic title="Students" value={enrollments.filter(e => e.role === 0).length} prefix={<TeamOutlined />} />
-            </Card>
-          </Col>
+          {isTutor && (
+            <Col span={6}>
+              <Card>
+                <Statistic title="Students" value={enrollments.filter(e => e.role === 0).length} prefix={<TeamOutlined />} />
+              </Card>
+            </Col>
+          )}
         </Row>
       </Card>
 
@@ -189,16 +191,6 @@ const CourseDetail: React.FC = () => {
               label: <span><FileTextOutlined /> Sheets ({sheets.length})</span>,
               children: (
                 <div>
-                  {isAdmin && (
-                    <Button
-                      type="primary"
-                      icon={<PlusOutlined />}
-                      onClick={() => navigate(`/courses/${courseId}/sheets/new`)}
-                      style={{ marginBottom: 16 }}
-                    >
-                      New Sheet
-                    </Button>
-                  )}
                   <List
                     dataSource={sheets}
                     renderItem={sheet => (
@@ -262,16 +254,6 @@ const CourseDetail: React.FC = () => {
               label: <span><FolderOutlined /> Materials ({materials.length})</span>,
               children: (
                 <div>
-                  {isAdmin && (
-                    <Button
-                      type="primary"
-                      icon={<PlusOutlined />}
-                      onClick={() => navigate(`/courses/${courseId}/materials/new`)}
-                      style={{ marginBottom: 16 }}
-                    >
-                      New Material
-                    </Button>
-                  )}
                   <Row gutter={[16, 16]}>
                     {materials.map(material => (
                       <Col xs={24} sm={12} lg={8} key={material.id}>
@@ -328,16 +310,6 @@ const CourseDetail: React.FC = () => {
               label: <span><TeamOutlined /> Groups ({groups.length})</span>,
               children: (
                 <div>
-                  {isAdmin && (
-                    <Button
-                      type="primary"
-                      icon={<PlusOutlined />}
-                      onClick={() => navigate(`/courses/${courseId}/groups/new`)}
-                      style={{ marginBottom: 16 }}
-                    >
-                      New Group
-                    </Button>
-                  )}
                   <Row gutter={[16, 16]}>
                     {groups.map(group => (
                       <Col xs={24} sm={12} lg={8} key={group.id}>
@@ -439,6 +411,30 @@ const CourseDetail: React.FC = () => {
           ].filter((item): item is NonNullable<typeof item> => item !== null)}
         />
       </Card>
+
+      {isAdmin && (
+        <FloatButton.Group
+          trigger="click"
+          type="primary"
+          icon={<PlusOutlined />}
+        >
+          <FloatButton 
+            icon={<FileAddOutlined />} 
+            tooltip="Sheet"
+            onClick={() => navigate(`/courses/${courseId}/sheets/new`)}
+          />
+          <FloatButton 
+            icon={<FolderAddOutlined />} 
+            tooltip="Material"
+            onClick={() => navigate(`/courses/${courseId}/materials/new`)}
+          />
+          <FloatButton 
+            icon={<UsergroupAddOutlined />} 
+            tooltip="Group"
+            onClick={() => navigate(`/courses/${courseId}/groups/new`)}
+          />
+        </FloatButton.Group>
+      )}
     </div>
   );
 };

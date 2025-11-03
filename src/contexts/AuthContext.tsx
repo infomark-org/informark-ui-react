@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import agent from '@/api/agent';
 import type { User, LoginRequest, Role } from '@/types';
+import i18n from '@/i18n';
 
 interface AuthContextType {
   user: User | null;
@@ -34,6 +35,12 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       const userData = await agent.Account.me();
       setUser(userData);
       
+      // Set language from user preference
+      if (userData.language) {
+        i18n.changeLanguage(userData.language);
+        localStorage.setItem('language', userData.language);
+      }
+      
       // Check if user is root
       if (userData.root) {
         setRole('root');
@@ -49,8 +56,13 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           setRole('student');
         }
       }
-    } catch (error) {
-      agent.clearToken();
+    } catch (error: any) {
+      // Only clear token if it's an authentication error
+      if (error?.status === 401) {
+        agent.clearToken();
+        window.location.href = '/login';
+      }
+      // For other errors, keep the user logged in
     } finally {
       setIsLoading(false);
     }
@@ -61,31 +73,43 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   }, []);
 
   const login = async (credentials: LoginRequest) => {
-    const response = await agent.Auth.login(credentials);
-    agent.setToken(response.access_token);
+    await agent.Auth.login(credentials);
+    agent.setToken(); // Mark as logged in (backend uses cookies)
     
-    const userData = await agent.Account.me();
-    setUser(userData);
-    
-    // Check if user is root
-    if (userData.root) {
-      setRole('root');
-      localStorage.setItem('user_role', 'root');
-    } else {
-      // Check enrollments to determine role
-      try {
-        const enrollments = await agent.Account.getEnrollments();
-        const maxRole = Math.max(...enrollments.map(e => e.role), 0);
-        const userRole: Role = maxRole >= 2 ? 'admin' : maxRole >= 1 ? 'tutor' : 'student';
-        setRole(userRole);
-        localStorage.setItem('user_role', userRole);
-      } catch {
-        setRole('student');
-        localStorage.setItem('user_role', 'student');
+    try {
+      const userData = await agent.Account.me();
+      setUser(userData);
+      
+      // Set language from user preference
+      if (userData.language) {
+        i18n.changeLanguage(userData.language);
+        localStorage.setItem('language', userData.language);
       }
+      
+      // Check if user is root
+      if (userData.root) {
+        setRole('root');
+        localStorage.setItem('user_role', 'root');
+      } else {
+        // Check enrollments to determine role
+        try {
+          const enrollments = await agent.Account.getEnrollments();
+          const maxRole = Math.max(...enrollments.map(e => e.role), 0);
+          const userRole: Role = maxRole >= 2 ? 'admin' : maxRole >= 1 ? 'tutor' : 'student';
+          setRole(userRole);
+          localStorage.setItem('user_role', userRole);
+        } catch {
+          setRole('student');
+          localStorage.setItem('user_role', 'student');
+        }
+      }
+      
+      localStorage.setItem('user_email', userData.email);
+    } catch (error) {
+      // If fetching user data fails, clear the login state
+      agent.clearToken();
+      throw error;
     }
-    
-    localStorage.setItem('user_email', userData.email);
   };
 
   const logout = () => {

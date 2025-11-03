@@ -1,0 +1,176 @@
+{
+  "nav": {
+    "courses": "Kurse",
+    "admin": "Admin",
+    "profile": "Profil",
+    "logout": "Abmelden",
+    "dashboard": "Dashboard"
+  },
+  "footer": {
+    "copyright": "© 2025 InfoMark.org - Ein freies, skalierbares, modernes und quelloffenes Online-Kursverwaltungssystem",
+    "terms": "Nutzungsbedingungen",
+    "github": "GitHub"
+  },
+  "common": {
+    "loading": "Laden...",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "create": "Erstellen",
+    "submit": "Absenden",
+    "download": "Herunterladen",
+    "upload": "Hochladen",
+    "view": "Ansehen",
+    "back": "Zurück",
+    "search": "Suchen",
+    "actions": "Aktionen",
+    "yes": "Ja",
+    "no": "Nein",
+    "close": "Schließen"
+  },
+  "auth": {
+    "login": "Anmelden",
+    "register": "Registrieren",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "confirmPassword": "Passwort bestätigen",
+    "forgotPassword": "Passwort vergessen?",
+    "noAccount": "Noch kein Konto?",
+    "hasAccount": "Bereits ein Konto?",
+    "loginSuccess": "Anmeldung erfolgreich",
+    "loginFailed": "Anmeldung fehlgeschlagen",
+    "registerSuccess": "Registrierung erfolgreich",
+    "registerFailed": "Registrierung fehlgeschlagen"
+  },
+  "profile": {
+    "title": "Profil bearbeiten",
+    "firstName": "Vorname",
+    "lastName": "Nachname",
+    "email": "E-Mail",
+    "studentNumber": "Matrikelnummer",
+    "semester": "Semester",
+    "subject": "Studiengang",
+    "language": "Sprache",
+    "currentPassword": "Aktuelles Passwort (falls ändern)",
+    "newPassword": "Neues Passwort",
+    "changeAvatar": "Avatar ändern",
+    "updateProfile": "Profil aktualisieren",
+    "updateSuccess": "Profil erfolgreich aktualisiert",
+    "updateFailed": "Profil konnte nicht aktualisiert werden"
+  },
+  "course": {
+    "courses": "Kurse",
+    "course": "Kurs",
+    "name": "Name",
+    "description": "Beschreibung",
+    "startDate": "Startdatum",
+    "endDate": "Enddatum",
+    "requiredPercentage": "Erforderlicher Prozentsatz",
+    "createCourse": "Kurs erstellen",
+    "editCourse": "Kurs bearbeiten",
+    "deleteCourse": "Kurs löschen",
+    "enrollments": "Einschreibungen",
+    "enroll": "Einschreiben",
+    "disenroll": "Abmelden",
+    "sheets": "Übungsblätter",
+    "materials": "Materialien",
+    "groups": "Gruppen",
+    "students": "Studierende",
+    "points": "Punkte",
+    "sendEmail": "E-Mail senden"
+  },
+  "sheet": {
+    "sheet": "Übungsblatt",
+    "sheets": "Übungsblätter",
+    "newSheet": "Neues Übungsblatt",
+    "editSheet": "Übungsblatt bearbeiten",
+    "deleteSheet": "Übungsblatt löschen",
+    "publishDate": "Veröffentlichungsdatum",
+    "dueDate": "Abgabedatum",
+    "tasks": "Aufgaben",
+    "addTask": "Aufgabe hinzufügen",
+    "maxPoints": "Maximale Punkte",
+    "published": "Veröffentlicht",
+    "due": "Fällig"
+  },
+  "task": {
+    "task": "Aufgabe",
+    "tasks": "Aufgaben",
+    "submit": "Abgeben",
+    "resubmit": "Erneut abgeben",
+    "submission": "Abgabe",
+    "submitted": "Abgegeben",
+    "grade": "Note",
+    "grading": "Bewertung",
+    "feedback": "Feedback",
+    "acquiredPoints": "Erreichte Punkte"
+  },
+  "material": {
+    "material": "Material",
+    "materials": "Materialien",
+    "newMaterial": "Neues Material",
+    "editMaterial": "Material bearbeiten",
+    "deleteMaterial": "Material löschen",
+    "kind": "Art",
+    "required": "Erforderlich"
+  },
+  "group": {
+    "group": "Gruppe",
+    "groups": "Gruppen",
+    "newGroup": "Neue Gruppe",
+    "editGroup": "Gruppe bearbeiten",
+    "deleteGroup": "Gruppe löschen",
+    "tutor": "Tutor",
+    "members": "Mitglieder"
+  },
+  "admin": {
+    "admin": "Admin",
+    "users": "Benutzer",
+    "user": "Benutzer",
+    "role": "Rolle",
+    "root": "Root",
+    "student": "Student",
+    "deleteUser": "Benutzer löschen",
+    "sendMail": "E-Mail senden"
+  },
+  "mail": {
+    "subject": "Betreff",
+    "message": "Nachricht",
+    "send": "Senden",
+    "sendSuccess": "E-Mail erfolgreich gesendet",
+    "sendFailed": "E-Mail konnte nicht gesendet werden"
+  },
+  "password": {
+    "requestReset": "Passwort zurücksetzen anfordern",
+    "resetPassword": "Passwort zurücksetzen",
+    "resetSuccess": "Passwort erfolgreich zurückgesetzt",
+    "resetFailed": "Passwort konnte nicht zurückgesetzt werden",
+    "enterEmail": "Geben Sie Ihre E-Mail-Adresse ein",
+    "checkEmail": "Überprüfen Sie Ihre E-Mails für Anweisungen zum Zurücksetzen"
+  },
+  "terms": {
+    "title": "Nutzungsbedingungen & Datenschutz",
+    "termsOfUse": "Nutzungsbedingungen",
+    "privacyPolicy": "Datenschutzerklärung"
+  },
+  "dashboard": {
+    "welcome": "Willkommen",
+    "myCourses": "Meine Kurse",
+    "noCourses": "Sie sind noch in keinem Kurs eingeschrieben"
+  },
+  "messages": {
+    "deleteConfirm": "Sind Sie sicher, dass Sie dies löschen möchten?",
+    "deleteSuccess": "Erfolgreich gelöscht",
+    "deleteFailed": "Löschen fehlgeschlagen",
+    "saveSuccess": "Erfolgreich gespeichert",
+    "saveFailed": "Speichern fehlgeschlagen",
+    "createSuccess": "Erfolgreich erstellt",
+    "createFailed": "Erstellen fehlgeschlagen",
+    "updateSuccess": "Erfolgreich aktualisiert",
+    "updateFailed": "Aktualisieren fehlgeschlagen",
+    "uploadSuccess": "Erfolgreich hochgeladen",
+    "uploadFailed": "Hochladen fehlgeschlagen",
+    "downloadFailed": "Herunterladen fehlgeschlagen"
+  }
+}

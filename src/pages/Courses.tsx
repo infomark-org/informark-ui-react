@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Button, Modal, Spin, Empty, Tabs, message, Row, Col, Dropdown } from 'antd';
+import { Button, Modal, Spin, Empty, Tabs, message, Row, Col, Dropdown, FloatButton } from 'antd';
 import { PlusOutlined, EditOutlined, DeleteOutlined, LoginOutlined, LogoutOutlined, MoreOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import agent from '@/api/agent';
@@ -7,10 +7,12 @@ import { useAuth } from '@/contexts/AuthContext';
 import { CourseCard } from '@/components/CourseCard';
 import type { Course, AccountEnrollment } from '@/types';
 import dayjs from 'dayjs';
+import { useTranslation } from 'react-i18next';
 
 const Courses: React.FC = () => {
   const { user, role } = useAuth();
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [courses, setCourses] = useState<Course[]>([]);
   const [enrollments, setEnrollments] = useState<AccountEnrollment[]>([]);
   const [loading, setLoading] = useState(true);
@@ -124,7 +126,7 @@ const Courses: React.FC = () => {
                 icon={<LogoutOutlined />}
                 onClick={() => setDisenrollModal({ visible: true, course })}
               >
-                Disenroll
+                {t('course.disenroll')}
               </Button>
             ) : (
               <Button
@@ -133,7 +135,7 @@ const Courses: React.FC = () => {
                 loading={enrolling === course.id}
                 onClick={() => handleEnroll(course)}
               >
-                Enroll
+                {t('course.enroll')}
               </Button>
             ),
           ]}
@@ -184,16 +186,16 @@ const Courses: React.FC = () => {
       />
 
       <Modal
-        title="Confirm Disenrollment"
+        title={t('course.disenroll')}
         open={disenrollModal.visible}
         onOk={handleDisenroll}
         onCancel={() => setDisenrollModal({ visible: false, course: null })}
       >
-        Are you sure you want to disenroll from {disenrollModal.course?.name}?
+        {t('messages.deleteConfirm')}
       </Modal>
 
       <Modal
-        title="Confirm Deletion"
+        title={t('course.deleteCourse')}
         open={deleteModal.visible}
         onOk={handleDelete}
         onCancel={() => setDeleteModal({ visible: false, course: null })}
@@ -201,6 +203,15 @@ const Courses: React.FC = () => {
       >
         Are you sure you want to delete {deleteModal.course?.name}? This action cannot be undone.
       </Modal>
+
+      {(role === 'admin' || role === 'root') && (
+        <FloatButton
+          icon={<PlusOutlined />}
+          type="primary"
+          tooltip={t('course.createCourse')}
+          onClick={() => navigate('/courses/new')}
+        />
+      )}
     </div>
   );
 };

@@ -4,6 +4,7 @@ import { UserOutlined, LockOutlined } from '@ant-design/icons';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import type { LoginRequest } from '@/types';
+import { useTranslation } from 'react-i18next';
 
 const { Title, Text } = Typography;
 
@@ -12,6 +13,7 @@ const Login: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const { login } = useAuth();
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const onFinish = async (values: LoginRequest) => {
     setLoading(true);
@@ -21,7 +23,7 @@ const Login: React.FC = () => {
       await login(values);
       navigate('/dashboard');
     } catch (err: any) {
-      setError(err.message || 'Login failed. Please check your credentials.');
+      setError(err.message || t('auth.loginFailed'));
     } finally {
       setLoading(false);
     }
@@ -31,7 +33,7 @@ const Login: React.FC = () => {
     <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '70vh' }}>
       <Card style={{ width: 400 }}>
         <Title level={2} style={{ textAlign: 'center' }}>
-          Login
+          {t('auth.login')}
         </Title>
         
         {error && (
@@ -54,42 +56,42 @@ const Login: React.FC = () => {
           <Form.Item
             name="email"
             rules={[
-              { required: true, message: 'Please input your email!' },
-              { type: 'email', message: 'Please enter a valid email!' },
+              { required: true, message: t('auth.email') },
+              { type: 'email', message: t('auth.email') },
             ]}
           >
             <Input
               prefix={<UserOutlined />}
-              placeholder="Email"
+              placeholder={t('auth.email')}
               size="large"
             />
           </Form.Item>
 
           <Form.Item
             name="plain_password"
-            rules={[{ required: true, message: 'Please input your password!' }]}
+            rules={[{ required: true, message: t('auth.password') }]}
           >
             <Input.Password
               prefix={<LockOutlined />}
-              placeholder="Password"
+              placeholder={t('auth.password')}
               size="large"
             />
           </Form.Item>
 
           <Form.Item>
             <Button type="primary" htmlType="submit" loading={loading} block size="large">
-              Log in
+              {t('auth.login')}
             </Button>
           </Form.Item>
         </Form>
 
         <div style={{ textAlign: 'center' }}>
           <Text>
-            <Link to="/request-password-reset">Forgot password?</Link>
+            <Link to="/request-password-reset">{t('auth.forgotPassword')}</Link>
           </Text>
           <br />
           <Text>
-            Don't have an account? <Link to="/register">Register now!</Link>
+            {t('auth.noAccount')} <Link to="/register">{t('auth.register')}</Link>
           </Text>
         </div>
       </Card>

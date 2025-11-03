@@ -5,7 +5,6 @@ const API_BASE_URL = '/api/v1';
 
 class ApiClient {
   private client: AxiosInstance;
-  private token: string | null = null;
 
   constructor() {
     this.client = axios.create({
@@ -13,21 +12,16 @@ class ApiClient {
       headers: {
         'Content-Type': 'application/json',
       },
+      withCredentials: true, // Send cookies with requests
     });
 
     this.setupInterceptors();
-    this.loadToken();
   }
 
   private setupInterceptors(): void {
-    // Request interceptor
+    // Request interceptor - cookies are sent automatically with withCredentials
     this.client.interceptors.request.use(
-      (config: InternalAxiosRequestConfig) => {
-        if (this.token && config.headers) {
-          config.headers.Authorization = `Bearer ${this.token}`;
-        }
-        return config;
-      },
+      (config: InternalAxiosRequestConfig) => config,
       (error: AxiosError) => Promise.reject(error)
     );
 
@@ -35,10 +29,6 @@ class ApiClient {
     this.client.interceptors.response.use(
       (response) => response,
       (error: AxiosError) => {
-        if (error.response?.status === 401) {
-          this.clearToken();
-          window.location.href = '/login';
-        }
         return Promise.reject(this.handleError(error));
       }
     );
@@ -62,27 +52,19 @@ class ApiClient {
     };
   }
 
-  setToken(token: string): void {
-    this.token = token;
-    localStorage.setItem('access_token', token);
+  setToken(): void {
+    // Backend uses HTTP-only cookies for authentication
+    localStorage.setItem('is_logged_in', 'true');
   }
 
   clearToken(): void {
-    this.token = null;
-    localStorage.removeItem('access_token');
+    localStorage.removeItem('is_logged_in');
     localStorage.removeItem('user_role');
     localStorage.removeItem('user_email');
   }
 
-  private loadToken(): void {
-    const token = localStorage.getItem('access_token');
-    if (token) {
-      this.token = token;
-    }
-  }
-
   getToken(): string | null {
-    return this.token;
+    return localStorage.getItem('is_logged_in');
   }
 
   // HTTP Methods

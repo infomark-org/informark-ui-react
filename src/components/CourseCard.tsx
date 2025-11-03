@@ -4,6 +4,7 @@ import { CalendarOutlined, TeamOutlined, EyeOutlined } from '@ant-design/icons';
 import { Link, useNavigate } from 'react-router-dom';
 import type { Course } from '@/types';
 import dayjs from 'dayjs';
+import { useTranslation } from 'react-i18next';
 
 interface CourseCardProps {
   course: Course;
@@ -14,6 +15,7 @@ interface CourseCardProps {
 
 export const CourseCard: React.FC<CourseCardProps> = ({ course, role, actions, extra }) => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   
   return (
     <Card
@@ -22,7 +24,7 @@ export const CourseCard: React.FC<CourseCardProps> = ({ course, role, actions, e
         <>
           {role !== undefined && (
             <Tag color={role === 0 ? 'blue' : role === 1 ? 'green' : 'red'}>
-              {role === 0 ? 'Student' : role === 1 ? 'Tutor' : 'Admin'}
+              {role === 0 ? t('admin.student') : role === 1 ? t('group.tutor') : 'Admin'}
             </Tag>
           )}
           {extra}
@@ -34,7 +36,7 @@ export const CourseCard: React.FC<CourseCardProps> = ({ course, role, actions, e
           icon={<EyeOutlined />}
           onClick={() => navigate(`/courses/${course.id}`)}
         >
-          View Details
+          {t('common.view')}
         </Button>,
         ...(actions || [])
       ]}
